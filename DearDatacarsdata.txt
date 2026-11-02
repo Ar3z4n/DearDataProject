@@ -9,7 +9,7 @@ Tesla, 13:37, 19/10/26, Blue
 BMW, 13:38, 19/10/26, Blue
 Mercedes, 13:38, 19/10/26, Black
 Nissan, 13:40, 19/10/26, Black
-VW, 13:41, 19/10/26, Black
+Volkswagen, 13:41, 19/10/26, Black
 Toyota, 13:42, 19/10/26, Grey
 Range Rover, 13:43, 19/10/26, Black
 Toyota, 13:43, 19/10/26, Grey
@@ -29,7 +29,7 @@ Mercedes, 13:54, 19/10/26, Black
 Ford, 13:54, 19/10/26, Blue
 Hyundai, 13:55, 19/10/26, Grey
 Toyota, 13:55, 19/10/26, Red
-VW, 13:56, 19/10/26, Black
+Volkswagen, 13:56, 19/10/26, Black
 Range Rover, 13:56, 19/10/26, Black
 Mercedes, 13:57, 19/10/26, Blue
 Toyota, 13:57, 19/10/26, Red
@@ -38,7 +38,7 @@ Aston Martin, 13:58, 19/20/26, Green
 Audi, 13:58, 19/10/26, Black
 Audi, 13:58, 19/10/26, Blue
 Mitsubishi,	13:59, 19/10/26, Red
-Kia	14:00, 20/10/26, Red
+Kia, 14:00, 20/10/26, Red
 Ford, 14:01, 20/10/26, Black
 BMW, 14:02, 20/10/26, White
 Kia, 14:03, 20/10/26, Grey
