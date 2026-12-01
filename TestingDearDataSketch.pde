@@ -1,6 +1,15 @@
 String[] lines;
 String[] Brand = {};//array for the brands
+String[] times = {};
+String[] Dates = {};
+String[] Colours = {};
+
+int[] RecDates = {};
+int[] noTimes_days = {};
 int[] Count = {};//array for the no of cars with that brand 
+int[] colour_count = {};
+int[] Hours = {};
+int[] HourCount = {};
 
 
 
@@ -9,8 +18,9 @@ void setup() {
 
   fill(100);//how dark font 
   textSize(14);//size of font
+  smooth(8);
   textAlign(LEFT, CENTER);
-
+//--------------------------------------
   // Load the text file into an array
   lines = loadStrings("DearDatacarsdata.txt");//where txt file is being accessed from under variable name 
   for (int i = 1; i < lines.length; i++){
@@ -18,75 +28,171 @@ void setup() {
     
     //println((cars[0]));//prints all the cars, not necessary for the main code 
     
-    boolean found = false;//counter
+    //Below is for the brands and how many cars found for each brand 
+    //----------------------------------------------------------------------
+    boolean found_Brand = false;//counter
     
     //if brand exsists then ensure the counter set to true when brand found and add one to the no of cars with that brand 
-    for(int num = 0; num < Brand.length; num++){
+    for(int num = 0; num < Brand.length ; num++){
       if (Brand[num].equals(cars[0])){
-        found = true;
+        found_Brand = true;
         Count[num] = Count[num] + 1;
       }
     }
     
     //if no brand of the same is found, create a new variable in array brand and initialise the new item
-    if ( found == false){
+    if ( found_Brand == false){
       Count = append(Count,1);
       Brand = append(Brand, cars[0]);
     }  
-  }
-  
   //print the names of the brand and the no of cars with that brand name below it 
-  for (int run = 0; run < Brand.length; run++){
-    println(Brand[run]);
-    println(Count[run]);
-  }
+  //for (int run = 0; run < Brand.length; run++){
+  //  println(Brand[run]);
+  //  println(Count[run]);
+  
+  //}
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+    
+    //to count how many cars passed in how many hours 
+  //-------------------------------------------------------------------  
+    String time = trim(cars[1]);
+    //println(time);
+    int hour = int(time.substring(0, 2));
+    
+    boolean found_Hour = false;
+    
+    for (int num_hour = 0; num_hour < Hours.length; num_hour++){
+      
+      if(Hours[num_hour] == hour){
+        found_Hour = true;
+        HourCount[num_hour]++; 
+      }
+    }
+      if (found_Hour == false){
+        Hours = append(Hours, hour);
+        HourCount = append(HourCount, 1);
+      }
+      
+      
+      
+      
+      
+      
+    //to count the data collected on a day  
+   //-------------------------------------------------------------------
+   
+    String Dates = trim(cars[2]);
+   
+    int day = int(Dates.substring(0, 2));
+   
+    boolean day_found = false;
+   
+    for (int num_days = 0; num_days < RecDates.length; num_days++){
+      if(RecDates[num_days] == day){
+        day_found = true;
+        noTimes_days[num_days]++;
+      }
+    }
+   
+    if (day_found == false){
+      RecDates = append(RecDates, day);
+      noTimes_days = append(noTimes_days, 1);
+    }
+   //----------------------------------------------------
+   
+   String car_colours = trim(cars[3]);
+   
+   boolean colours_found = false;
+   
+   for (int index = 0; index < Colours.length; index++){
+     if (Colours[index].equals(car_colours)){
+       colours_found = true;
+       colour_count[index] = colour_count[index] +1; 
+     }
+   }
+     
+     if (colours_found == false){
+       colour_count = append(colour_count,1);
+       Colours = append(Colours, car_colours);
+     }
+     
+   
+     
+     
+     
+     
+   }
+      
+  
+  //outputs the final outputs in the terminal, used for debugging
+  
+  //time 
+    println("THE HOURS AND NO OF TIMES CAR COLLECTED WITHIN THAT HOUR");
+    for (int loop = 0; loop < Hours.length; loop++){
+      println("This hour: "+Hours[loop]);
+      println("NO of times cars shows up: " + HourCount[loop]);
+    }
+     println(""); 
+      
+      //car brands
+    for (int run = 0; run < Brand.length; run++){
+      println(Brand[run]);
+      println(Count[run]);
+    }
+    
+    println("");
+    for (int loop2 = 0; loop2 < RecDates.length; loop2++){
+      println("AT this day ( on the " + RecDates[loop2] + " of october)");
+      println("This many cars were collected: " + noTimes_days[loop2]);  
+    }
+    
+    println("");
+    for (int run2 = 0; run2 < Colours.length; run2++){
+      println(" The colour is : " + Colours[run2]);
+      println(" And this colour showed up : " + colour_count[run2] + " Times");
+    }
+    
+    
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void draw() {
   background(255);//reset the background
 
-  // Loop through all elements in names[]
-  //for (int lineNum = 1; lineNum < names.length; lineNum++) {
-
-  //  // Display each name
-  //  text(names[lineNum], 20 , 20 + lineNum * 20);
-    
-
-  //  // split()
-  //  // float()
-  //  // map()
-  //}
-  
-  //for (int i = 1; i < lines.length; i++){
-  //  String[] cars = split(lines[i],",");//splitting the cars so that each data point can be accessed inside the txt file 
-    
-  //  //println((cars[0]));//prints all the cars, not necessary for the main code 
-    
-  //  boolean found = false;//counter
-    
-  //  //if brand exsists then ensure the counter set to true when brand found and add one to the no of cars with that brand 
-  //  for(int num = 0; num < Brand.length; num++){
-  //    if (Brand[num].equals(cars[0])){
-  //      found = true;
-  //      Count[num] = Count[num] + 1;
-  //    }
-  //  }
-    
-  //  //if no brand of the same is found, create a new variable in array brand and initialise the new item
-  //  if ( found == false){
-  //    Count = append(Count,1);
-  //    Brand = append(Brand, cars[0]);
-  //  }  
-  //}
-  
-  ////print the names of the brand and the no of cars with that brand name below it 
-  //for (int run = 0; run < Brand.length; run++){
-  //  println(Brand[run]);
-  //  println(Count[run]);
-  //}
-
 // Draw the bar chart
-  for (int shift = 0; shift < Brand.length; shift++) {
+  for (int shift = 0; shift < Brand.length ; shift++) {
   
       int Blength = 30;
       int Bheight = Count[shift] * 10;
