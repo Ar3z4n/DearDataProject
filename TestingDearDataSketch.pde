@@ -45,60 +45,44 @@ void setup() {
       Count = append(Count,1);
       Brand = append(Brand, cars[0]);
     }  
-  //print the names of the brand and the no of cars with that brand name below it 
-  //for (int run = 0; run < Brand.length; run++){
-  //  println(Brand[run]);
-  //  println(Count[run]);
-  
-  //}
-  
-  
-  
-  
-  
-  
-  
-  
-    
-    
+
     
     //to count how many cars passed in how many hours 
   //-------------------------------------------------------------------  
-    String time = trim(cars[1]);
-    //println(time);
-    int hour = int(time.substring(0, 2));
+    String time = trim(cars[1]);//this only gets the data for the time in cars
+    int hour = int(time.substring(0, 2));// i had to do this to obtain the hour, making it easier to then design something for the drawing in later development of code
     
-    boolean found_Hour = false;
+    boolean found_Hour = false;//this is counter used to check if that value already exsist within array
     
+    //this for loop is used to 1. create an array with a new time in one array ( so hour 13) and 2. create another array which holds the no of times that hour has appeared. both exists only when program runs
     for (int num_hour = 0; num_hour < Hours.length; num_hour++){
       
       if(Hours[num_hour] == hour){
-        found_Hour = true;
-        HourCount[num_hour]++; 
+        found_Hour = true;// counter set to true showing that the hour has been found in the array
+        HourCount[num_hour]++; //increases the count, which is used to determine how many times that hour has appeared
       }
     }
       if (found_Hour == false){
-        Hours = append(Hours, hour);
-        HourCount = append(HourCount, 1);
+        Hours = append(Hours, hour);// if that specific hour is not found its added onto the array that contains the other hours found 
+        HourCount = append(HourCount, 1);//and 2. then adds a value in the count array so it can show the no of times that hour has appeared 
       }
-      
-      
-      
-      
+        
       
       
     //to count the data collected on a day  
    //-------------------------------------------------------------------
    
-    String Dates = trim(cars[2]);
+    String Dates = trim(cars[2]);//this only gets the data for the dates in cars
    
-    int day = int(Dates.substring(0, 2));
+    int day = int(Dates.substring(0, 2));// i had to do this to obtain the day date, making it easier to then design something for the drawing in later development of code
+    
    
-    boolean day_found = false;
+    boolean day_found = false;//this is counter used to check if that value already exsist within array
    
+   //this loop is similar to the 'hour' loop
     for (int num_days = 0; num_days < RecDates.length; num_days++){
       if(RecDates[num_days] == day){
-        day_found = true;
+        day_found = true;//day has been found so that will increase the no of times array. this array will count the amount of data collected 
         noTimes_days[num_days]++;
       }
     }
@@ -107,6 +91,8 @@ void setup() {
       RecDates = append(RecDates, day);
       noTimes_days = append(noTimes_days, 1);
     }
+    
+    
    //----------------------------------------------------
    
    String car_colours = trim(cars[3]);
@@ -141,20 +127,22 @@ void setup() {
       println("This hour: "+Hours[loop]);
       println("NO of times cars shows up: " + HourCount[loop]);
     }
-     println(""); 
-      
-      //car brands
+    
+    //car brands
+    println(""); 
     for (int run = 0; run < Brand.length; run++){
       println(Brand[run]);
       println(Count[run]);
     }
     
+    //output for cars collected on what day
     println("");
     for (int loop2 = 0; loop2 < RecDates.length; loop2++){
       println("AT this day ( on the " + RecDates[loop2] + " of october)");
       println("This many cars were collected: " + noTimes_days[loop2]);  
     }
     
+    //outputs for colour fields
     println("");
     for (int run2 = 0; run2 < Colours.length; run2++){
       println(" The colour is : " + Colours[run2]);
@@ -166,26 +154,7 @@ void setup() {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+//-------Draw method--------------------------------------
 
 
 void draw() {

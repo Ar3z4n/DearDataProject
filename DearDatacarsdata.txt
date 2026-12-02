@@ -98,3 +98,4 @@ Mercedes, 1457, 221026, Black
 Mercedes, 1458, 221026, Grey
 Audi, 1459, 221026, Blue
 Bentley, 1505, 221026, Blue
+Hyundai, 1507, 221026, Black
