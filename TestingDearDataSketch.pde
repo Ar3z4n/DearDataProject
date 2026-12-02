@@ -11,7 +11,8 @@ int[] colour_count = {};
 int[] Hours = {};
 int[] HourCount = {};
 
-
+ArrayList<Car> allCars = new ArrayList<Car>();//hold all the car objects 
+Panel[] panels = new Panel[4];
 
 void setup() {
   size(1400, 600);
@@ -148,6 +149,12 @@ void setup() {
       println(" The colour is : " + Colours[run2]);
       println(" And this colour showed up : " + colour_count[run2] + " Times");
     }
+    panels[0] = new Panel("Brand", 250, waveY(250));
+    panels[1] = new Panel("Time", 520, waveY(250));
+    panels[2] = new Panel("Date", 790, waveY(250));
+    panels[3] = new Panel("Colour", 1060, waveY(250));
+
+
     
     
 }
