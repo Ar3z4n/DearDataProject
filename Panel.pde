@@ -1,20 +1,20 @@
 class Panel{
   String label;//this is used to label each field e.g brand, times, ect.
-  float x, y;//this will be used for the dot position
+  float x_cord, y_cord;//this will be used for the dot position
   float r = 14;// this is the radius size for each dot
   boolean isOpen = false;//used to open box 
-  float boxW = 520;//this is the box width 
-  float boxH = 290;
+  float box_Width = 470;//this is the box width 
+  float box_Height = 300;
   
   String[] names; //name for each catagory
   color[] shades; //colour for each catagory 
   int[] counts; //cars in each catagory 
   int[] values;
   
-  Panel(String label, float x, float y){
+  Panel(String label, float x_cord, float y_cord){
     this.label = label; 
-    this.x = x;
-    this.y = y; 
+    this.x_cord = x_cord;
+    this.y_cord = y_cord; 
     setupCatagories();
     countCars();
   }
@@ -44,6 +44,168 @@ class Panel{
     if (day == 22) return color(240, 140, 30);//orange
     return color(255, 0, 255);//pink, no colour found
   }
-}
+  
+  
+    //------catagories--------
+  
+  void setupCatagories(){
+    if (label.equals("Colour")){// if colour option has been selected/called
+      names = new String[] {"Blue","Black","White","Olive","Grey","Red","Green","Silver"};//Theese are the options found within the array 
+      shades = new color[names.length];//this is going to hold the rgb equivilent when fetched 
+      for (int i = 0; i < names.length; i++){
+        shades[i] = paintFor(names[i]);;//this calls the method colour to fetch the RGB equivilent colour for the colours in the options
+      }//used for output
+    } 
+    else if (label.equals("Brand")){// if brand option has been selected/called
+    //used for output
+    names = new String[] {"Porsche","Jaguar","Kia","MG","BMW","Tesla","Mercedes","Nissan","Volkswagen","Toyota","Range Rover","Audi","Rolls-Royce","Ford","Hyundai","Honda","Aston Martin","Mitsubishi","Bentley","Ferrari"};//all the brands that can be found
+    shades = new color[] {color(0,0,255),color(0,0,0),color(255,255,255),color(128,128,128),color(192,192,192),color(255,0,0),color(0,128,0),color(255,255,0),color(255,165,0),color(128,0,128),color(165,42,42),color(255,192,203),color(0,255,255),color(255,0,255),color(0,0,128),color(128,0,0),color(0,255,0),color(0,128,128),color(128,128,0),color(255,127,80)}; 
+    }//colours for each cars, used for the grid 
+    
+    //
+    else if (label.equals("Time") || label.equals("Date")){//if its any time/date related option called 
+      values = new int[0];//intialised array values ,temporarily holds the values withint the time field
+      for (int car_num = 0; car_num < allCars.size(); car_num++) {//goes through the file, 100 data points
+        Car current_car = allCars.get(car_num);//
+        int value_time_day = valueOf(current_car);//access time or date
+        boolean found_value = false;//assuming the value found first time
+        for ( int pos = 0; pos < values.length; pos++){//checks through whats been stored
+          if (values[pos] == value_time_day){
+            found_value = true;// if value_time_day has been found again within 'values' array
+          }
+        }
+        if(!found_value){//if first time value_time_day value has been found within the 'values' array
+          values = append(values, value_time_day);//adds that value into the array 'values'
+        }
+      }
+      values = sort(values);//putting the values in order
+      
+      //used for the output
+      names = new String[values.length];//checks the lenght of the array 'values' used to see how long the loop needs to run
+      shades = new color[values.length];//will be used to match the rgb of that specific time, defined in the method hourColour
+      for(int i = 0; i < values.length; i++){
+        if (label.equals("Time")){//if time then 
+          names[i] = values[i] +":00";//prints hour and then add ":00"
+          shades[i] = hourColour(values[i]);//access the method to match colour to each hour
+        }
+        else{
+          names[i] = values[i] + " oct ";//which days the cars collecetd + oct to the end
+          shades[i] = dayColour(values[i]);// assigns the colour through the method dayColour
+        }
+      }
+    }
+    counts = new int[names.length];//
+  }
+  
+  int valueOf(Car a_car){//access all values in the data,
+    if (label.equals("Time")){
+      return a_car.hour;
+    }
+    return a_car.day;
+  }
+  
+  int catagoryOf(Car a_car){
+    if (label.equals("Colour")){
+      return indexOfName(a_car.colour);//return the colour of the cars
+    }
+    if(label.equals("Brand")){
+      return indexOfName(a_car.brand);//return the name of the brand
+    }
+    
+    int hour_or_day = valueOf(a_car);//accessing the one line of a_car, where time/hour related feild is accesed
+    for(int i = 0; i< values.length; i++){
+      if (values[i] == hour_or_day){
+        return i;//return 
+      }
+    }
+    return -1; 
+  }
+  
+  int indexOfName(String name_to_find){
+    for (int i = 0; i < names.length; i++){
+      if (names[i].equals(name_to_find)){//finds where name is and returns the index positon its located at
+        return i;
+      }
+    }
+    println(" No match in " + label + " : " + name_to_find);//if nothing is found( fallback incase something in the code isnt working as intended)
+    return -1;
+  }
+    
+  void countCars() {//uses index no from indexOfName 
+    for (int car_num = 0; car_num < allCars.size(); car_num++) {
+      Car a_car = allCars.get(car_num);
+      int index = catagoryOf(a_car);//picks up postion of one line in data of a car
+      if (index >= 0) {
+        counts[index]++;//counts how many time catagory found
+      }
+    }
+  }
+  
+  //------drawing--------
 
-//--developing at the moment in testing area 
+  void display() {
+    if (isOpen) {
+      drawBox();   // box first so the dot sits on top
+    }
+    stroke(50);//setting colour around border
+    if (isOpen) {
+      fill(100);//initial colour of the circle
+    } else {
+      fill(255);//set to white once clicked
+    }
+    ellipse(x_cord, y_cord, r * 2, r * 2);//drawring the circle
+
+    fill(50);
+    textAlign(CENTER, CENTER);//setting the name above the circle 
+    text(label, x_cord, y_cord - r - 12);//label positioning 
+  }
+
+  void drawBox() {
+    float box_left = constrain(x_cord - box_Width / 2, 10, width - box_Width - 10);//top left corner of the pop up box(x axis)
+    float box_top = constrain(y_cord + 60, 10, height - box_Height - 10);//top left corner of the pop up box (y axis)
+
+    stroke(50);//colour of the border
+    line(x_cord, y_cord + r, constrain(x_cord, box_left + 10, box_left + box_Width - 10), box_top);   // joining line
+    fill(255);//fill the background colour
+    rect(box_left, box_top, box_Width, box_Height);//draws the box 
+
+    fill(50);//text is white , used for '1 square = 1 car'
+    textAlign(LEFT, CENTER);//technically going right but processing inverses it
+    text(label + " (1 square = 1 car)", box_left + 16, box_top + 22);//prints the label of the about specific feild of data with the indication of what it means
+
+    drawWaffle(box_left + 10, box_top + 44, 18);//calling the subprocedure to make the cells of the waffle
+    drawKey(box_left + 220, box_top + 44);// calling the subprocedure to display the key colour for each item
+  }
+
+  void drawWaffle(float waffle_x, float waffle_y, float cell) {
+   int square_count = 0;//will loop till 100 
+   for (int col_arr = 0; col_arr < names.length; col_arr++){//goes through the colours that've been stored in array, loops based of no of values in array
+     for (int NoOfColour = 0; NoOfColour < counts[col_arr]; NoOfColour++){//this goes through the count array for colours and is used to access the no of times that colour shows up
+        int col = square_count % 10;// col pos 0-9 of current square, worked out from remainer of square num/10
+        int row = square_count / 10;//how many rows before drawring squares, based on how many times square count was able to be divided box_top 10 
+        fill(shades[col_arr]);//calls the function to paint the colour of the cells based of whatever colour was found.
+        stroke(50);// outline colour for each cell
+        rect(waffle_x + col * cell, waffle_y + row * cell, cell - 2, cell - 2);// x increases box_top whetever values left box_top col, but row increases box_top y since an entire row takes 10 cells, so 2 rows would have 20 cells
+        square_count++;//0-100, one colour fills certain no of cells, this helps track where the next colour will start from instead of making a new row
+     }
+   }
+ }
+
+  void drawKey(float key_x, float key_y) {
+    textAlign(LEFT, CENTER);
+    for (int loop = 0; loop < names.length; loop++) {
+      float cell_key_x = key_x + (loop / 10) * 100;// 10 rows per column, this shifts the columns slighlty to the right for space
+      float cell_key_y = key_y + (loop % 10) * 22;// moves down by 22 pixels after every key
+      fill(shades[loop]);//sets the colour of the key
+      stroke(50);//thickness of border
+      rect(cell_key_x, cell_key_y, 12, 12);//
+      fill(50);//text set at black
+      text(names[loop] + " (" + counts[loop] + ")", cell_key_x + 20, cell_key_y + 6);// this shifts the text next to the keys
+    }
+  }
+
+  boolean isClicked() {
+    return dist(mouseX, mouseY, x_cord, y_cord) < r;//checks if mouse has been clicked 
+  }
+  
+}
