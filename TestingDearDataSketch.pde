@@ -10,12 +10,14 @@ int[] Count = {};//array for the no of cars with that brand
 int[] colour_count = {};
 int[] Hours = {};
 int[] HourCount = {};
+float wave_motion = 0 ;
+float wave_direction = 1 ;
 
 ArrayList<Car> allCars = new ArrayList<Car>();//hold all the car objects 
 Panel[] panels = new Panel[4];
 
 void setup() {
-  size(1400, 600);
+  size(1400, 800);
 
   fill(100);//how dark font 
   textSize(14);//size of font
@@ -98,6 +100,8 @@ void setup() {
    
    String car_colours = trim(cars[3]);
    
+   allCars.add(new Car(lines[i]));
+   
    boolean colours_found = false;
    
    for (int index = 0; index < Colours.length; index++){
@@ -162,33 +166,57 @@ void setup() {
 
 
 //-------Draw method--------------------------------------
-
-
 void draw() {
-  background(255);//reset the background
+  background(0,80,10);//green colour set as the background
 
-// Draw the bar chart
-  for (int shift = 0; shift < Brand.length ; shift++) {
-  
-      int Blength = 30;
-      int Bheight = Count[shift] * 10;
-  
-      int xLength = 10 + shift * 60;
-      int yHeight = 250 - Bheight;
-  
-      rect(xLength, yHeight, Blength, Bheight);
-      
-      pushMatrix();//save from this point
-      
-      translate(xLength + Blength/2, 300);//used to write the text down to up
-      rotate(-HALF_PI);//rotate the text by 90 degrees
-      
-      textAlign(CENTER, CENTER);// center it so it looks neat
-      text(Brand[shift], 0,0);// this will print the name for every bar at that position
-      
-      popMatrix();// to this point
-      
+  // temporary wave
+  noFill();//required so the wave doesnt remove the background, ensures that the background isnt being removed
+  stroke(125,125,125);//grid line colours
+  strokeWeight(2);//thickness 
+  beginShape();//remember from here-------------
+  for (int x_graph = 0; x_graph <= width; x_graph += 50){//draws the line for the graphs (specifically horizontal lines)
+    line(x_graph,0,x_graph,height);//specifically for the vertical lines
   }
-  // Stop the draw() loop
-  noLoop();
+  for (int y_graph = 0; y_graph <= height; y_graph+= 50){//draws the line for the graphs
+    line(0,y_graph,width,y_graph);//specifically horizontal lines
+  }
+  for (int pWave_x = 0; pWave_x <= width; pWave_x += 10) {
+    vertex(pWave_x, waveY(pWave_x));//wave 1 , dots follow this wave
+    vertex(pWave_x,waveY2(pWave_x));//wave 2
+  }
+  
+  wave_motion = wave_motion + wave_direction * 0.05;//might be implementing some future stuff
+  endShape();//to here---------------
+  //ensures that the wave is remebered, allowing it to regenarte and give it that motion look
+  stroke(255, 127, 127);//the border colour
+  strokeWeight(2);//thickness of the border
+
+  // dots, plus the open box
+  for (int index = 0; index < panels.length; index++) {
+    panels[index].display();//
+  }
 }
+
+//middle wave(most points here 
+float waveY(float wave_x) {
+  stroke(0,100,0);//prints wave with a green colour(this gets ignored tho since waveY2 colour overlaps
+  return 325 + 25 * sin(wave_x * 0.03 + wave_motion);//part that draw the wave, using sin
+}
+float waveY2(float wave_x){
+  stroke(0,200,0);//green colour
+  return 400 + 25 * cos(wave_x * 0.03 + wave_motion);//part that draws wave but uses cos 
+}
+
+void mousePressed() {
+  for (int run = 0; run< panels.length; run++) {// 0< 4 
+    if (panels[run].isClicked()) {//when one of the dots are clicked (run being = opt 1 to 10)
+      boolean wasOpen = panels[run].isOpen;//boolean to checks if box opened
+      for (int check = 0; check < panels.length; check++) {
+        panels[check].isOpen = false;
+      }//loop checks if atleats one option is open, prevents multiple boxes opening so that user is forced to only choose 1 option
+      panels[run].isOpen = !wasOpen;//open one if others arent open
+      break;//quit 
+    }
+  }
+}
+  

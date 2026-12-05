@@ -142,23 +142,30 @@ class Panel{
   }
   
   //------drawing--------
-
   void display() {
+    float circle_Width = 10 ;
+    float circle_Height = 10 ;
     if (isOpen) {
-      drawBox();   // box first so the dot sits on top
+      drawBox();   // method for drawing box first so the dot sits on top
     }
+    
+    y_cord =waveY(x_cord);//coordinates of the dot is set to the y cord of the wave, allowing the dots to move the same height up and down
     stroke(50);//setting colour around border
-    if (isOpen) {
-      fill(100);//initial colour of the circle
+    if (isOpen) {//if a dot is selected
+      fill(139, 0, 0);//when clicked colour set red
     } else {
-      fill(255);//set to white once clicked
+      fill(255, 127, 127);//when not clicked its light red
     }
-    ellipse(x_cord, y_cord, r * 2, r * 2);//drawring the circle
-
-    fill(50);
+    if (sq(mouseX - x_cord) / sq(circle_Width/2) + sq(mouseY - y_cord) / sq(circle_Height/2) <= 1){
+      ellipse(x_cord, y_cord, (r * 2)+circle_Width, (r * 2)+circle_Height);//this makes it so when pressing the dots, ill increase size equally
+    }else{
+      ellipse(x_cord, y_cord, r * 2, r * 2);//drawring the circle
+    }
+    fill(255);//font colour on the dots ( which contains the data to related feild)
     textAlign(CENTER, CENTER);//setting the name above the circle 
     text(label, x_cord, y_cord - r - 12);//label positioning 
   }
+
 
   void drawBox() {
     float box_left = constrain(x_cord - box_Width / 2, 10, width - box_Width - 10);//top left corner of the pop up box(x axis)
