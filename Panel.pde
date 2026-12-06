@@ -1,9 +1,9 @@
 class Panel{
   String label;//this is used to label each field e.g brand, times, ect.
   float x_cord, y_cord;//this will be used for the dot position
-  float r = 14;// this is the radius size for each dot
+  float radius = 14;// this is the radius size for each dot
   boolean isOpen = false;//used to open box 
-  float box_Width = 470;//this is the box width 
+  float box_Width = 480;//this is the box width 
   float box_Height = 300;
   
   String[] names; //name for each catagory
@@ -142,6 +142,7 @@ class Panel{
   }
   
   //------drawing--------
+
   void display() {
     float circle_Width = 10 ;
     float circle_Height = 10 ;
@@ -157,29 +158,66 @@ class Panel{
       fill(255, 127, 127);//when not clicked its light red
     }
     if (sq(mouseX - x_cord) / sq(circle_Width/2) + sq(mouseY - y_cord) / sq(circle_Height/2) <= 1){
-      ellipse(x_cord, y_cord, (r * 2)+circle_Width, (r * 2)+circle_Height);//this makes it so when pressing the dots, ill increase size equally
+      ellipse(x_cord, y_cord, (radius * 2)+circle_Width, (radius * 2)+circle_Height);//this makes it so when pressing the dots, ill increase size equally
     }else{
-      ellipse(x_cord, y_cord, r * 2, r * 2);//drawring the circle
+      ellipse(x_cord, y_cord, radius * 2, radius * 2);//drawring the circle
     }
     fill(255);//font colour on the dots ( which contains the data to related feild)
     textAlign(CENTER, CENTER);//setting the name above the circle 
-    text(label, x_cord, y_cord - r - 12);//label positioning 
+    text(label, x_cord, y_cord - radius - 12);//label positioning 
   }
 
-
-  void drawBox() {
+  void drawBox() {//method for drawing the pop up box
     float box_left = constrain(x_cord - box_Width / 2, 10, width - box_Width - 10);//top left corner of the pop up box(x axis)
     float box_top = constrain(y_cord + 60, 10, height - box_Height - 10);//top left corner of the pop up box (y axis)
 
-    stroke(50);//colour of the border
-    line(x_cord, y_cord + r, constrain(x_cord, box_left + 10, box_left + box_Width - 10), box_top);   // joining line
-    fill(255);//fill the background colour
-    rect(box_left, box_top, box_Width, box_Height);//draws the box 
+    stroke(64,224,208);//colour of the border
+    beginShape();
+    strokeWeight(1.5);
+    line(x_cord, y_cord + radius, constrain(x_cord, box_left + 10, box_left + box_Width - 10), box_top);   // joining line, ensures it sticks to the dot
+    endShape();
+    fill(34, 21, 57);//fill the background colour
+    rect(box_left, box_top, box_Width, box_Height,15);//draws the box 
 
-    fill(50);//text is white , used for '1 square = 1 car'
-    textAlign(LEFT, CENTER);//technically going right but processing inverses it
-    text(label + " (1 square = 1 car)", box_left + 16, box_top + 22);//prints the label of the about specific feild of data with the indication of what it means
+    fill(255);//text is white , used for '1 square = 1 car'
+    textAlign(LEFT, CENTER);
+    //println(label);
+    //this section gives description of what each box contains, specific to the field
+    if (label.equals("Colour")){
+      line(box_left + 320, box_top+30,box_left+320,box_top+230);
+      fill(11, 77, 140);
+      circle(box_left+400,box_top+80,20);
+      fill(255);
+      text("i",box_left+399,box_top+80); //info sign
+      text(" This box mentions \n all the colours of cars \n that were captured ",box_left+330,box_top + 140);
+    } else if (label.equals("Time")){
+      line(box_left + 320, box_top+30,box_left+320,box_top+230);
+      fill(11, 77, 140);
+      circle(box_left+400,box_top+80,20);//info sign
+      fill(255);
+      text("i",box_left+399,box_top+80); 
+      text(" This box mentions \n the timings on when  \n the cars were captured",box_left+330,box_top + 140);       
+    }
+    else if (label.equals("Date")){//for the dates
+      line(box_left + 320, box_top+30,box_left+320,box_top+230);
+      fill(11, 77, 140);
+      circle(box_left+400,box_top+80,20);//info sign
+      fill(255);
+      text("i",box_left+399,box_top+80); 
+      text(" This box mentions all \n the colours of cars \n that were captured ",box_left+330,box_top + 140); 
+    }
+    else{//for the car brands
+      line(box_left + 30, box_top+260,box_left+450,box_top+260);
+      fill(11, 77, 140);
+      circle(box_left+120,box_top+280,20);//info sign
+      fill(255);
+      text("i",box_left+119,box_top+280);
+      text("This box mentions car brands captured",box_left+140,box_top + 280);      
+    }
+    fill(255);
+    text(label + " (1 square = 1 car)", box_left + 12, box_top + 22);//prints the label of the about specific feild of data with the indication of what it means
 
+    
     drawWaffle(box_left + 10, box_top + 44, 18);//calling the subprocedure to make the cells of the waffle
     drawKey(box_left + 220, box_top + 44);// calling the subprocedure to display the key colour for each item
   }
@@ -191,8 +229,8 @@ class Panel{
         int col = square_count % 10;// col pos 0-9 of current square, worked out from remainer of square num/10
         int row = square_count / 10;//how many rows before drawring squares, based on how many times square count was able to be divided box_top 10 
         fill(shades[col_arr]);//calls the function to paint the colour of the cells based of whatever colour was found.
-        stroke(50);// outline colour for each cell
-        rect(waffle_x + col * cell, waffle_y + row * cell, cell - 2, cell - 2);// x increases box_top whetever values left box_top col, but row increases box_top y since an entire row takes 10 cells, so 2 rows would have 20 cells
+        stroke(100);// outline colour for each cell
+        rect(waffle_x + col * cell, waffle_y + row * cell, cell - 2, cell - 2,15);// x increases box_top whetever values left box_top col, but row increases box_top y since an entire row takes 10 cells, so 2 rows would have 20 cells
         square_count++;//0-100, one colour fills certain no of cells, this helps track where the next colour will start from instead of making a new row
      }
    }
@@ -200,19 +238,19 @@ class Panel{
 
   void drawKey(float key_x, float key_y) {
     textAlign(LEFT, CENTER);
-    for (int loop = 0; loop < names.length; loop++) {
-      float cell_key_x = key_x + (loop / 10) * 100;// 10 rows per column, this shifts the columns slighlty to the right for space
-      float cell_key_y = key_y + (loop % 10) * 22;// moves down by 22 pixels after every key
-      fill(shades[loop]);//sets the colour of the key
-      stroke(50);//thickness of border
-      rect(cell_key_x, cell_key_y, 12, 12);//
-      fill(50);//text set at black
-      text(names[loop] + " (" + counts[loop] + ")", cell_key_x + 20, cell_key_y + 6);// this shifts the text next to the keys
+    for (int loop = 0; loop < names.length; loop++) {//accesses all the stuff in the feilds and then loops by how many items there are 
+      float cell_key_x = key_x + (loop / 10) * 140;// 10 rows per column, this ensures theres spaces between each key info in rows
+      float cell_key_y = key_y + (loop % 10) * 22;// ensures theres spacing between each key in collums 
+      fill(shades[loop]);//loops through the colours
+      stroke(50);
+      rect(cell_key_x, cell_key_y, 12, 12);//small box with the key colour inside
+      fill(255);//text colour reset to white
+      text(names[loop] + " (" + counts[loop] + ")", cell_key_x + 18, cell_key_y + 6);//writes the name of object alongside how many times it appears
     }
   }
 
   boolean isClicked() {
-    return dist(mouseX, mouseY, x_cord, y_cord) < r;//checks if mouse has been clicked 
+    return dist(mouseX, mouseY, x_cord, y_cord) < radius;//detects if mouse clicks 
   }
   
 }

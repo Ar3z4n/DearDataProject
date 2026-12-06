@@ -189,8 +189,21 @@ void draw() {
   endShape();//to here---------------
   //ensures that the wave is remebered, allowing it to regenarte and give it that motion look
   stroke(255, 127, 127);//the border colour
-  strokeWeight(2);//thickness of the border
-
+  //strokeWeight(2);//thickness of the border
+  //final road look 
+  for (int road_line = 0; road_line < 1400; road_line+=50){
+    stroke(0,200,0);
+    for (int tile_line = 0; tile_line < 1400; tile_line+=50){
+      //draws the lines between to make it look like tiles
+      line(tile_line,500,tile_line,550);
+      line(tile_line,750,tile_line,800);//lines around the tiles
+      line(0,750,1400,750);
+    }
+    line(0,500,1400,500);//lines around the tiles (up)
+    line(0,550,1400,550);//lines around the tiles (down)
+    line(road_line, 650, road_line + 20, 650);//lines between the roads
+  }
+  
   // dots, plus the open box
   for (int index = 0; index < panels.length; index++) {
     panels[index].display();//
