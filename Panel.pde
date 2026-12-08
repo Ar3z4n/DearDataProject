@@ -82,15 +82,16 @@ class Panel{
       
       //used for the output
       names = new String[values.length];//checks the lenght of the array 'values' used to see how long the loop needs to run
+      names = new String[values.length];//checks the lenght of the array 'values' used to see how long the loop needs to run
       shades = new color[values.length];//will be used to match the rgb of that specific time, defined in the method hourColour
-      for(int i = 0; i < values.length; i++){
+      for(int loop = 0; loop < values.length; loop++){
         if (label.equals("Time")){//if time then 
-          names[i] = values[i] +":00";//prints hour and then add ":00"
-          shades[i] = hourColour(values[i]);//access the method to match colour to each hour
+          names[loop] = values[loop] +":00";//prints hour and then add ":00"
+          shades[loop] = hourColour(values[loop]);//access the method to match colour to each hour
         }
         else{
-          names[i] = values[i] + " oct ";//which days the cars collecetd + oct to the end
-          shades[i] = dayColour(values[i]);// assigns the colour through the method dayColour
+          names[loop] = values[loop] + " oct ";//which days the cars collecetd + oct to the end
+          shades[loop] = dayColour(values[loop]);// assigns the colour through the method dayColour
         }
       }
     }

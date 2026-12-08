@@ -1,19 +1,8 @@
 //global Variables
-String[] lines;
-//String[] Brand = {};//array for the brands
-//String[] times = {};
-//String[] Dates = {};
-//String[] Colours = {};
-
-//int[] RecDates = {};
-//int[] noTimes_days = {};
-//int[] Count = {};//array for the no of cars with that brand 
-//int[] colour_count = {};
-//int[] Hours = {};
-//int[] HourCount = {};
-float wave_motion = 0 ;
-float wave_direction = 1 ;
-int road_motion = 0;
+String[] lines;//accessing txt file with data 
+float wave_motion = 0 ;//used for wave movement
+float wave_direction = 1 ;//allows wave to move 
+int road_motion = 0;//used for road movement
 
 ArrayList<Car> allCars = new ArrayList<Car>();//hold all the car objects 
 Panel[] panels = new Panel[4];
@@ -23,8 +12,8 @@ void setup() {
 
   fill(100);//how dark font 
   textSize(14);//size of font
-  smooth(8);
-  textAlign(LEFT, CENTER);
+  smooth(8);//attempt on making the text look smoother, 
+  
 //--------------------------------------
   // Load the text file into an array
   lines = loadStrings("DearDatacarsdata.txt");//where txt file is being accessed from under variable name 
@@ -36,9 +25,6 @@ void setup() {
     panels[2] = new Panel("Date", 790, waveY(250));
     panels[3] = new Panel("Colour", 1060, waveY(250)); 
 }
-
-
-
 //-------Draw method--------------------------------------
 void draw() {
   background(0,80,10);//green colour set as the background
@@ -63,21 +49,43 @@ void draw() {
   endShape();//to here---------------
   //ensures that the wave is remebered, allowing it to regenarte and give it that motion look
   stroke(255, 127, 127);//the border colour
-  //strokeWeight(2);//thickness of the border
-  //final road look 
-  for (int road_line = 0; road_line < 1400; road_line+=50){
-    stroke(0,200,0);
-    for (int tile_line = 0; tile_line < 1400; tile_line+=50){
-      //draws the lines between to make it look like tiles
-      line(tile_line,500,tile_line,550);
-      line(tile_line,750,tile_line,800);//lines around the tiles
-      line(0,750,1400,750);
-    }
-    line(0,500,1400,500);//lines around the tiles (up)
-    line(0,550,1400,550);//lines around the tiles (down)
+  
+  //road--
+  //for the top path 
+  stroke(0,200,0);
+  line(0,500,1400,500);//lines around the tiles (up)
+  line(0,550,1400,550);//lines around the tiles (down)  
+  
+  for (int road_line = road_motion; road_line < 1400; road_line+=50){
+    strokeWeight(3);//increase thickness for visibility 
     line(road_line, 650, road_line + 20, 650);//lines between the roads
+    
   }
   
+  road_motion -= 2;
+  if (road_motion <= -50){
+    road_motion = 0;//this is to ensure the road with stripped lines keep moving ( - because its going to left side)
+  }
+  strokeWeight(2);//decreased thickness for clarity of the rest of the drawrings
+  for (int tile_line = 0; tile_line < 1400; tile_line+=50){
+    //draws the lines between to make it look like tiles
+    line(tile_line,500,tile_line,550);
+    line(tile_line,750,tile_line,800);//lines around the tiles
+  }
+ 
+
+  //for the bottom path 
+  line(0,750,1400,750);
+  //---
+  
+  //for the small box that states dear data project
+  stroke(0,200,0);
+  fill(0,100,0);
+  rect(20,20, 150, 70);
+  fill(0,200,0);
+  //textAlign(CENTER,CENTER);
+  text("Dear Data 100 Project",90,55);
+ 
   // dots, plus the open box
   for (int index = 0; index < panels.length; index++) {
     panels[index].display();//
