@@ -1,3 +1,5 @@
+//panel class, this has a lot of logic being used, allowing the data to be shown in its intended way 
+//this also stores the drawing for the pop up box and the waffle diagram, as well as displaying the dots 
 class Panel{
   String label;//this is used to label each field e.g brand, times, ect.
   float x_cord, y_cord;//this will be used for the dot position
@@ -11,12 +13,12 @@ class Panel{
   int[] counts; //cars in each catagory 
   int[] values;
   
-  Panel(String label, float x_cord, float y_cord){
-    this.label = label; 
-    this.x_cord = x_cord;
-    this.y_cord = y_cord; 
-    setupCatagories();
-    countCars();
+  Panel(String label, float x_cord, float y_cord){//constructor class, inheriting from main 
+    this.label = label; //label
+    this.x_cord = x_cord;//x coordinates of where dots places
+    this.y_cord = y_cord; //y coordinates of where the dot is placed ( uses the wave )
+    setupCatagories();//initialise method
+    countCars();//initialise method
   }
   color paintFor(String shade) {//this is used so that when a program calls this function, it can read what colour and return the actual RGB 
     if (shade.equals("Blue"))   return color(40, 90, 200);
@@ -53,7 +55,7 @@ class Panel{
       names = new String[] {"Blue","Black","White","Olive","Grey","Red","Green","Silver"};//Theese are the options found within the array 
       shades = new color[names.length];//this is going to hold the rgb equivilent when fetched 
       for (int i = 0; i < names.length; i++){
-        shades[i] = paintFor(names[i]);;//this calls the method colour to fetch the RGB equivilent colour for the colours in the options
+        shades[i] = paintFor(names[i]);//this calls the method colour to fetch the RGB equivilent colour for the colours in the options
       }//used for output
     } 
     else if (label.equals("Brand")){// if brand option has been selected/called
@@ -68,7 +70,7 @@ class Panel{
       for (int car_num = 0; car_num < allCars.size(); car_num++) {//goes through the file, 100 data points
         Car current_car = allCars.get(car_num);//
         int value_time_day = valueOf(current_car);//access time or date
-        boolean found_value = false;//assuming the value found first time
+        boolean found_value = false;//assuming the value hasnt been found first time
         for ( int pos = 0; pos < values.length; pos++){//checks through whats been stored
           if (values[pos] == value_time_day){
             found_value = true;// if value_time_day has been found again within 'values' array
@@ -81,7 +83,6 @@ class Panel{
       values = sort(values);//putting the values in order
       
       //used for the output
-      names = new String[values.length];//checks the lenght of the array 'values' used to see how long the loop needs to run
       names = new String[values.length];//checks the lenght of the array 'values' used to see how long the loop needs to run
       shades = new color[values.length];//will be used to match the rgb of that specific time, defined in the method hourColour
       for(int loop = 0; loop < values.length; loop++){
@@ -98,21 +99,21 @@ class Panel{
     counts = new int[names.length];//
   }
   
-  int valueOf(Car a_car){//access all values in the data,
+  int valueOf(Car a_car){//access all values in the data, this is specific for time and dates
     if (label.equals("Time")){
-      return a_car.hour;
+      return a_car.hour;//returns the hours
     }
-    return a_car.day;
+    return a_car.day;//else the days 
   }
   
-  int catagoryOf(Car a_car){
-    if (label.equals("Colour")){
+  int catagoryOf(Car a_car){//access alll values in the data, specific to strinfs
+    if (label.equals("Colour")){//specifically for colours
       return indexOfName(a_car.colour);//return the colour of the cars
     }
-    if(label.equals("Brand")){
+    if(label.equals("Brand")){//specifically for brands
       return indexOfName(a_car.brand);//return the name of the brand
     }
-    
+    //this is used for both hour(time) or day (Dates), will access the correct field depending by what label ( or field ) would be called
     int hour_or_day = valueOf(a_car);//accessing the one line of a_car, where time/hour related feild is accesed
     for(int index = 0; index< values.length; index++){
       if (values[index] == hour_or_day){
@@ -185,14 +186,14 @@ class Panel{
     //println(label);
     //this section gives description of what each box contains, specific to the field
     if (label.equals("Colour")){
-      line(box_left + 320, box_top+30,box_left+320,box_top+230);
+      line(box_left + 320, box_top+30,box_left+320,box_top+230);//splitter
       fill(11, 77, 140);
       circle(box_left+400,box_top+80,20);
       fill(255);
       text("i",box_left+399,box_top+80); //info sign
       text(" This box mentions \n all the colours of cars \n that were captured ",box_left+330,box_top + 140);
     } else if (label.equals("Time")){
-      line(box_left + 320, box_top+30,box_left+320,box_top+230);
+      line(box_left + 320, box_top+30,box_left+320,box_top+230);//splitter
       fill(11, 77, 140);
       circle(box_left+400,box_top+80,20);//info sign
       fill(255);
@@ -200,7 +201,7 @@ class Panel{
       text(" This box mentions \n the timings on when  \n the cars were captured",box_left+330,box_top + 140);       
     }
     else if (label.equals("Date")){//for the dates
-      line(box_left + 320, box_top+30,box_left+320,box_top+230);
+      line(box_left + 320, box_top+30,box_left+320,box_top+230);//splitter
       fill(11, 77, 140);
       circle(box_left+400,box_top+80,20);//info sign
       fill(255);
@@ -208,7 +209,7 @@ class Panel{
       text(" This box mentions all \n the colours of cars \n that were captured ",box_left+330,box_top + 140); 
     }
     else{//for the car brands
-      line(box_left + 30, box_top+260,box_left+450,box_top+260);
+      line(box_left + 30, box_top+260,box_left+450,box_top+260);//splitter
       fill(11, 77, 140);
       circle(box_left+120,box_top+280,20);//info sign
       fill(255);

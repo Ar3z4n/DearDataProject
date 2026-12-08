@@ -1,3 +1,6 @@
+//main 
+
+//this is what runs at the very start, panel class is called so that it displays the data when pop up box selected
 //global Variables
 String[] lines;//accessing txt file with data 
 float wave_motion = 0 ;//used for wave movement
@@ -20,6 +23,7 @@ void setup() {
   for (int i = 1; i < lines.length; i++){
     allCars.add(new Car(lines[i])); 
    }
+   //label, x and y position of dots, inherited
     panels[0] = new Panel("Brand", 250, waveY(250));
     panels[1] = new Panel("Time", 520, waveY(250));
     panels[2] = new Panel("Date", 790, waveY(250));
@@ -79,11 +83,10 @@ void draw() {
   //---
   
   //for the small box that states dear data project
-  stroke(0,200,0);
-  fill(0,100,0);
-  rect(20,20, 150, 70);
-  fill(0,200,0);
-  //textAlign(CENTER,CENTER);
+  stroke(0,200,0);//light green outline
+  fill(0,100,0);//box background dark
+  rect(20,20,150,70);//box size 
+  fill(0,200,0);//text colour
   text("Dear Data 100 Project",90,55);
  
   // dots, plus the open box
