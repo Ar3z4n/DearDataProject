@@ -61,7 +61,7 @@ class Panel{
     else if (label.equals("Brand")){// if brand option has been selected/called
     //used for output
     names = new String[] {"Porsche","Jaguar","Kia","MG","BMW","Tesla","Mercedes","Nissan","Volkswagen","Toyota","Range Rover","Audi","Rolls-Royce","Ford","Hyundai","Honda","Aston Martin","Mitsubishi","Bentley","Ferrari"};//all the brands that can be found
-    shades = new color[] {color(0,0,255),color(0,0,0),color(255,255,255),color(128,128,128),color(192,192,192),color(255,0,0),color(0,128,0),color(255,255,0),color(255,165,0),color(128,0,128),color(165,42,42),color(255,192,203),color(0,255,255),color(255,0,255),color(0,0,128),color(128,0,0),color(0,255,0),color(0,128,128),color(128,128,0),color(255,127,80)}; 
+    shades = new color[] {color(0,181,200),color(68,5,3),color(30,60,110),color(110,110,110),color(0,102,177),color(232,33,39),color(158,158,158),color(39, 124, 224),color(255,165,0),color(255,255,255),color(59,74,60),color(197,179,60),color(40,20,50),color(164,200,228),color( 128, 128, 128),color(204, 0, 0),color(19, 130, 7),color(234, 200, 1),color(0, 0, 128),color(255,40,0)}; 
     }//colours for each cars, used for the grid 
     
     //
@@ -206,7 +206,7 @@ class Panel{
       circle(box_left+400,box_top+80,20);//info sign
       fill(255);
       text("i",box_left+399,box_top+80); 
-      text(" This box mentions all \n the colours of cars \n that were captured ",box_left+330,box_top + 140); 
+      text(" This box mentions all\n the Dates that cars \n  were captured in",box_left+330,box_top + 140); 
     }
     else{//for the car brands
       line(box_left + 30, box_top+260,box_left+450,box_top+260);//splitter
