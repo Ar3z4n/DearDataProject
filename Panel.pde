@@ -113,18 +113,18 @@ class Panel{
     }
     
     int hour_or_day = valueOf(a_car);//accessing the one line of a_car, where time/hour related feild is accesed
-    for(int i = 0; i< values.length; i++){
-      if (values[i] == hour_or_day){
-        return i;//return 
+    for(int index = 0; index< values.length; index++){
+      if (values[index] == hour_or_day){
+        return index;//return 
       }
     }
     return -1; 
   }
   
   int indexOfName(String name_to_find){
-    for (int i = 0; i < names.length; i++){
-      if (names[i].equals(name_to_find)){//finds where name is and returns the index positon its located at
-        return i;
+    for (int index = 0; index < names.length; index++){
+      if (names[index].equals(name_to_find)){//finds where name is and returns the index positon its located at
+        return index;
       }
     }
     println(" No match in " + label + " : " + name_to_find);//if nothing is found( fallback incase something in the code isnt working as intended)
@@ -141,7 +141,7 @@ class Panel{
     }
   }
   
-  //------drawing--------
+  //drawing--------
 
   void display() {
     float circle_Width = 10 ;
